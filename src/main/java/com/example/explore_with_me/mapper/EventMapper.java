@@ -14,15 +14,18 @@ import java.util.List;
 @UtilityClass
 public class EventMapper {
     public static Event fromDto(EventInDto dto, Integer userId) {
+        Boolean requestModeration = dto.getRequestModeration();
+
         return Event.builder()
                 .name(dto.getName())
                 .annotation(dto.getAnnotation())
                 .description(dto.getDescription())
                 .place(dto.getPlace())
-                .paid(dto.getPaid())
-                .requestModeration(dto.getRequestModeration())
-                .membersLimit(dto.getMembersLimit())
+                .paid(Boolean.TRUE.equals(dto.getPaid()))
+                .requestModeration(requestModeration == null ? true : requestModeration)
                 .eventDate(dto.getEventDate())
+                .views(0)
+                .membersLimit(dto.getMembersLimit() == null ? 0 : dto.getMembersLimit())
                 .build();
     }
 
@@ -40,7 +43,6 @@ public class EventMapper {
                 .requestModeration(event.getRequestModeration())
                 .membersLimit(event.getMembersLimit())
                 .views(event.getViews())
-                .requestStatus(event.getRequestStatus())
                 .createDate(event.getCreateDate())
                 .publishedDate(event.getPublishedDate())
                 .eventDate(event.getEventDate())

@@ -27,14 +27,10 @@ public class Event {
     String description;
     @Column(nullable = false)
     String place;
-    @Column(nullable = false)
     Boolean paid;
-    @Column(nullable = false)
     Integer membersLimit;
     @Column(nullable = false)
     Integer views;
-    @Column(nullable = false)
-    RequestStatus requestStatus;
     @Column(nullable = false)
     LocalDateTime createDate;
     LocalDateTime publishedDate;
