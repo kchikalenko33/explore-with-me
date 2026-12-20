@@ -1,0 +1,25 @@
+meta {
+  name: 08. Событие не найдено
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/admin/events/{{missingId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "stateAction": "PUBLISH_EVENT"
+  }
+}
+
+assert {
+  res.status: eq 404
+}

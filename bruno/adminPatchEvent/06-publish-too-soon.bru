@@ -1,0 +1,32 @@
+meta {
+  name: 06. До начала события меньше часа
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/admin/events/{{rejectEventId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventDate": "{{adminEventDateTooSoon}}",
+    "stateAction": "PUBLISH_EVENT"
+  }
+}
+
+script:pre-request {
+  const startsSoon = new Date(Date.now() + 30 * 60 * 1000);
+  const localTime = new Date(startsSoon.getTime() - startsSoon.getTimezoneOffset() * 60 * 1000);
+  bru.setVar("adminEventDateTooSoon", localTime.toISOString().slice(0, 19).replace("T", " "));
+}
+
+assert {
+  res.status: eq 400
+}

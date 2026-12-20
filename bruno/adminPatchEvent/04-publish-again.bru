@@ -1,0 +1,25 @@
+meta {
+  name: 04. Повторная публикация
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/admin/events/{{eventId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "stateAction": "PUBLISH_EVENT"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

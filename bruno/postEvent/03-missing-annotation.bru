@@ -1,0 +1,32 @@
+meta {
+  name: 03. Без аннотации
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Велопрогулка в парке",
+    "description": "Собираемся у входа в парк и едем по круговому маршруту.",
+    "place": "Главный вход в парк",
+    "paid": false,
+    "membersLimit": 10,
+    "eventDate": "{{eventDate}}",
+    "categoryId": {{categoryId}},
+    "requestModeration": false
+  }
+}
+
+assert {
+  res.status: eq 400
+}

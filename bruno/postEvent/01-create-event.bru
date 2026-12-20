@@ -1,0 +1,37 @@
+meta {
+  name: 01. Событие создано
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Велопрогулка в парке",
+    "annotation": "Групповая велопрогулка для новичков",
+    "description": "Собираемся у входа в парк и едем по круговому маршруту.",
+    "place": "Главный вход в парк",
+    "paid": false,
+    "membersLimit": 10,
+    "eventDate": "{{eventDate}}",
+    "categoryId": {{categoryId}},
+    "requestModeration": false
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq PENDING
+  res.body.requestModeration: eq false
+  res.body.paid: eq false
+  res.body.membersLimit: eq 10
+}

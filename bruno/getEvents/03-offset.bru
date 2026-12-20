@@ -1,0 +1,22 @@
+meta {
+  name: 03. Пропущено первое событие
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}/events?from=1&size=1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  from: 1
+  size: 1
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: eq 1
+  res.body[0].initiator.id: eq {{userId}}
+}

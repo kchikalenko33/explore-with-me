@@ -1,0 +1,26 @@
+meta {
+  name: 07. Отклонить событие на модерации
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/admin/events/{{rejectEventId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "stateAction": "REJECT_EVENT"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq CANCELED
+}

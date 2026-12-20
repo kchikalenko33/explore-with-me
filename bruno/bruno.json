@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Explore With Me — создание события",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

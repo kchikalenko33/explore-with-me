@@ -1,0 +1,33 @@
+meta {
+  name: 09. Пользователь не найден
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/users/{{missingId}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Велопрогулка в парке",
+    "annotation": "Групповая велопрогулка для новичков",
+    "description": "Собираемся у входа в парк и едем по круговому маршруту.",
+    "place": "Главный вход в парк",
+    "paid": false,
+    "membersLimit": 10,
+    "eventDate": "{{eventDate}}",
+    "categoryId": {{categoryId}},
+    "requestModeration": false
+  }
+}
+
+assert {
+  res.status: eq 404
+}

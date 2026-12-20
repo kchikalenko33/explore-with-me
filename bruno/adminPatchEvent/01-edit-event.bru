@@ -1,0 +1,31 @@
+meta {
+  name: 01. Обновить поля события
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{baseUrl}}/admin/events/{{eventId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Велопрогулка после модерации",
+    "paid": false,
+    "membersLimit": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Велопрогулка после модерации
+  res.body.paid: eq false
+  res.body.membersLimit: eq 0
+  res.body.status: eq PENDING
+}

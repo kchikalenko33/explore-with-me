@@ -1,0 +1,15 @@
+meta {
+  name: 05. Пользователь не найден
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/users/{{missingId}}/events
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}
