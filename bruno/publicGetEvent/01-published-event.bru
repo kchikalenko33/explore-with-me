@@ -1,0 +1,17 @@
+meta {
+  name: 01. Опубликованное событие
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/events/{{publishedEventId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{publishedEventId}}
+  res.body.status: eq PUBLISHED
+}

@@ -19,7 +19,7 @@ public class AdminEventsController {
     @PatchMapping("{eventId}")
     public ResponseEntity<EventOutDto> update(@PathVariable Integer eventId,
                                               @Valid @RequestBody EventAdminUpdateInDto eventAdminUpdateInDto) {
-        log.debug("");
+        log.debug("AdminEventService: Запрос на изменение уже события администратором");
         return ResponseEntity.ok(adminEventService.update(eventId, eventAdminUpdateInDto));
     }
 }

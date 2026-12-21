@@ -1,0 +1,15 @@
+meta {
+  name: 02. Неопубликованное событие
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/events/{{unpublishedEventId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

@@ -23,4 +23,7 @@ public class Request {
     @ManyToOne
     @JoinColumn(name = "event_id", nullable = false)
     Event event;
+    @ManyToOne
+    @JoinColumn(name = "requester_id")
+    User requester;
 }

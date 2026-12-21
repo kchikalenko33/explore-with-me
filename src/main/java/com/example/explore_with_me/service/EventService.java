@@ -9,6 +9,7 @@ import com.example.explore_with_me.model.User;
 import com.example.explore_with_me.repositories.CategoryRepository;
 import com.example.explore_with_me.repositories.EventRepository;
 import com.example.explore_with_me.repositories.UserRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -24,6 +25,7 @@ import static com.example.explore_with_me.mapper.EventMapper.*;
 @Service
 @RequiredArgsConstructor
 @Slf4j
+@Transactional
 public class EventService {
     private final EventRepository eventRepository;
     private final CategoryRepository categoryRepository;
@@ -70,6 +72,13 @@ public class EventService {
         log.info("EventService: Список событий автора: userId={}, from={}, size={}, returned={}",
                 userId, from, size, events.size());
         return listToDto(events);
+    }
+
+    public EventOutDto readPublicById(Integer eventId) {
+        Event event = eventRepository.findByIdAndStatus(eventId, EventStatus.PUBLISHED)
+                .orElseThrow(() -> new EntityNotFoundException("События с таким id не существует"));
+        log.info("EventService: Событие найдено: eventId={}", eventId);
+        return toDto(event);
     }
 
     private User findByUserId(Integer userId) {
